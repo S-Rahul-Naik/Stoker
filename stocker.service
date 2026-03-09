@@ -1,0 +1,18 @@
+[Unit]
+Description=Stocker Flask Application
+After=network.target
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/home/ubuntu/stocker
+Environment="PATH=/home/ubuntu/stocker/venv/bin"
+ExecStart=/home/ubuntu/stocker/venv/bin/gunicorn --config /home/ubuntu/stocker/gunicorn_config.py app:app
+Restart=always
+RestartSec=10
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=stocker
+
+[Install]
+WantedBy=multi-user.target
